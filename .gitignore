@@ -1,15 +1,8 @@
-# WordPress - ignore core, configuration, examples, uploads and logs.
-# https://github.com/github/gitignore/blob/main/WordPress.gitignore
+# WordPress core & runtime — not versioned.
+# Theme views live in wp-content/themes/putlodz/ and ARE tracked.
 
 # Core
-#
-# Note: if you want to stage/commit WP core files
-# you can delete this whole section/until Configuration.
 /wp-admin/
-/wp-content/index.php
-/wp-content/languages
-/wp-content/plugins/index.php
-/wp-content/themes/index.php
 /wp-includes/
 /index.php
 /license.txt
@@ -17,35 +10,26 @@
 /wp-*.php
 /xmlrpc.php
 
-# Configuration
+# Configuration & server
 wp-config.php
-
-# Example themes
-/wp-content/themes/twenty*/
-
-# Example plugin
-/wp-content/plugins/hello.php
-
-# Uploads
-/wp-content/uploads/
-
-# Log files
+/.htaccess
 *.log
 
-# htaccess
-/.htaccess
+# Content outside our theme
+/wp-content/index.php
+/wp-content/languages/
+/wp-content/uploads/
+/wp-content/upgrade/
+/wp-content/cache/
+/wp-content/mu-plugins/
+/wp-content/plugins/
 
-# All plugins
-#
-# Note: If you wish to whitelist plugins,
-# uncomment the next line
-#/wp-content/plugins
+# Themes: ignore everything except putlodz
+/wp-content/themes/*
+!/wp-content/themes/putlodz/
+!/wp-content/themes/putlodz/**
 
-# All themes
-#
-# Note: If you wish to whitelist themes,
-# uncomment the next line
-#/wp-content/themes
-
-# Local runtime
+# Local runtime / Docker overrides
 .wp-local/
+.env
+docker-compose.override.yml

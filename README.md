@@ -1,55 +1,65 @@
-# putlodz.pl — lokalny WordPress
+# putlodz.pl — widoki WordPress w repo
 
-Podstawowa lokalna instalacja WordPressa pod [putlodz.pl](https://putlodz.pl), gotowa do dodawania stron i widoków w panelu admina.
+W repozytorium trzymamy **tylko motyw** (`wp-content/themes/putlodz`) i skrypty startowe.  
+**Nie** commitujemy core WordPressa, wtyczek ani uploadów.
 
-## Wymagania
+Po sklonowaniu odpalasz lokalny WordPress (najprościej przez Docker) i edytujesz widoki w motywie.
 
-- PHP 8.3+ (rozszerzenia: `mysqli`, `gd`, `curl`, `mbstring`, `xml`, `zip`)
-- MariaDB / MySQL
-- [WP-CLI](https://wp-cli.org/) (opcjonalnie, do zarządzania z CLI)
+## Szybki start (zalecane: Docker)
 
-## Szybki start
+Wymagania: [Docker](https://docs.docker.com/get-docker/) + Compose v2.
 
 ```bash
-# upewnij się, że MariaDB działa i istnieje baza `wordpress`
-# (user: wp / hasło: wp_local_pass — lokalne dane deweloperskie)
-
-./scripts/start-wordpress.sh
+git clone https://github.com/bitjanisz/putlodz.git
+cd putlodz
+./scripts/setup-docker.sh
 ```
-
-Potem otwórz:
 
 | | |
 |---|---|
 | Strona | http://127.0.0.1:8080 |
-| Panel admina | http://127.0.0.1:8080/wp-admin |
+| Admin | http://127.0.0.1:8080/wp-admin |
+| Login / hasło | `admin` / `putlodz_admin_local` |
 
-### Konto admina (tylko lokalnie)
+Zatrzymanie: `docker compose down`  
+Reset bazy/wolumenów: `docker compose down -v`
 
-- **Login:** `admin`
-- **Hasło:** `putlodz_admin_local`
+Port: `WP_PORT=8090 ./scripts/setup-docker.sh`
 
-Te dane są wyłącznie do środowiska lokalnego — nie używaj ich na produkcji.
+## Co jest w gicie
 
-## Pierwsza instalacja na nowej maszynie
+```
+wp-content/themes/putlodz/   ← widoki (front-page, page, single, …)
+scripts/                     ← setup-docker, setup-native, start
+docker-compose.yml
+README.md
+```
 
-Jeśli `wp-config.php` jeszcze nie istnieje:
+Core WP ląduje w wolumenie Dockera (albo lokalnie po `setup-native`) i jest w `.gitignore`.
+
+## Rozwój widoków
+
+Edytuj pliki w `wp-content/themes/putlodz/`:
+
+| Plik | Rola |
+|---|---|
+| `front-page.php` | Strona główna (wizytówka) |
+| `page.php` | Zwykłe strony |
+| `single.php` | Pojedynczy wpis |
+| `header.php` / `footer.php` | Ramka layoutu |
+| `assets/css/main.css` | Style |
+
+Motyw jest montowany do kontenera na żywo — zapis pliku = odświeżenie w przeglądarce.
+
+## Alternatywa bez Dockera (PHP + MySQL)
 
 ```bash
-wp core download --locale=pl_PL
-wp config create --dbname=wordpress --dbuser=wp --dbpass=wp_local_pass --dbhost=127.0.0.1
-wp core install \
-  --url='http://127.0.0.1:8080' \
-  --title='putlodz.pl' \
-  --admin_user='admin' \
-  --admin_password='putlodz_admin_local' \
-  --admin_email='admin@putlodz.pl' \
-  --skip-email
+# MariaDB z bazą wordpress (user wp / wp_local_pass), PHP 8.3+, WP-CLI
+./scripts/setup-native.sh
 ./scripts/start-wordpress.sh
 ```
 
-## Co jest w repozytorium
+## Uwagi
 
-Zgodnie z `.gitignore` **nie commitujemy** core WordPressa (`wp-admin/`, `wp-includes/`, …) ani `wp-config.php`. W repozytorium trzymamy skrypty i dokumentację; lokalnie pobierasz core przez WP-CLI.
-
-Dalej: logujesz się do `/wp-admin` i dodajesz strony, bloki oraz widoki.
+- Dane admina są **tylko lokalne** — nie używaj ich na produkcji.
+- Wtyczek nie trzymamy w repo; instalujesz je lokalnie w adminie / WP-CLI według potrzeby.
