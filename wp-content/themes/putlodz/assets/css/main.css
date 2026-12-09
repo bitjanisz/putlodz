@@ -950,6 +950,10 @@ a:focus-visible {
 		min-height: min(53vh, 28.6rem);
 	}
 
+	.hero__image {
+		filter: brightness(70%);
+	}
+
 	.hero__overlay {
 		background:
 			linear-gradient(90deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.86) 55%, rgba(0, 0, 0, 0.78) 100%),
