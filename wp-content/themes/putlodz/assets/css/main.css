@@ -291,13 +291,13 @@ a:focus-visible {
 	inset: 0;
 	z-index: -1;
 	pointer-events: none;
-	background: rgba(255, 255, 255, 0.48);
-	border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+	background: rgba(18, 18, 18, 0.52);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 	box-shadow:
-		0 1px 0 rgba(255, 255, 255, 0.4) inset,
-		0 10px 30px rgba(0, 0, 0, 0.08);
-	-webkit-backdrop-filter: saturate(190%) blur(22px);
-	backdrop-filter: saturate(190%) blur(22px);
+		0 1px 0 rgba(255, 255, 255, 0.08) inset,
+		0 12px 28px rgba(0, 0, 0, 0.18);
+	-webkit-backdrop-filter: saturate(180%) blur(22px);
+	backdrop-filter: saturate(180%) blur(22px);
 	opacity: 0;
 	transition: opacity 340ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -305,12 +305,10 @@ a:focus-visible {
 .home .site-chrome .top-bar {
 	background: transparent;
 	color: #fff;
-	transition: color 280ms ease;
 }
 
 .home .site-chrome .top-bar__contacts a {
 	color: inherit;
-	transition: color 280ms ease;
 }
 
 .home .site-chrome .site-header {
@@ -321,7 +319,6 @@ a:focus-visible {
 .home .site-chrome .site-nav__list > li > a,
 .home .site-chrome .site-nav__dropdown-trigger {
 	color: #fff;
-	transition: color 280ms ease;
 }
 
 .home .site-chrome .site-nav__list > li > a:hover,
@@ -334,37 +331,20 @@ a:focus-visible {
 .home .site-chrome .nav-toggle {
 	border-color: rgba(164, 222, 2, 0.45);
 	background: transparent;
-	transition: background-color 280ms ease, border-color 280ms ease;
 }
 
 .home .site-chrome.is-glass::before {
 	opacity: 1;
 }
 
-.home .site-chrome.is-glass .top-bar {
-	color: var(--put-ink);
-}
-
 .home .site-chrome.is-glass .top-bar__contacts a:hover,
 .home .site-chrome.is-glass .top-bar__contacts a:focus-visible {
-	color: var(--put-lime-dark);
-}
-
-.home .site-chrome.is-glass .site-nav__list > li > a,
-.home .site-chrome.is-glass .site-nav__dropdown-trigger {
-	color: var(--put-ink);
-}
-
-.home .site-chrome.is-glass .site-nav__list > li > a:hover,
-.home .site-chrome.is-glass .site-nav__list > li > a:focus-visible,
-.home .site-chrome.is-glass .site-nav__dropdown-trigger:hover,
-.home .site-chrome.is-glass .site-nav__dropdown-trigger:focus-visible {
-	color: var(--put-lime-dark);
+	color: var(--put-logo);
 }
 
 .home .site-chrome.is-glass .nav-toggle {
-	border-color: rgba(164, 222, 2, 0.55);
-	background: rgba(255, 255, 255, 0.55);
+	border-color: rgba(164, 222, 2, 0.65);
+	background: rgba(255, 255, 255, 0.08);
 }
 
 .home .hero {
