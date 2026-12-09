@@ -928,6 +928,23 @@ a:focus-visible {
 	position: absolute;
 	inset: 0;
 	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.contact__backdrop-image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center right;
+}
+
+.contact__backdrop-overlay {
+	position: absolute;
+	inset: 0;
+	background:
+		linear-gradient(90deg, rgba(12, 12, 12, 0.88) 0%, rgba(12, 12, 12, 0.72) 42%, rgba(12, 12, 12, 0.45) 72%, rgba(12, 12, 12, 0.55) 100%),
+		linear-gradient(0deg, rgba(12, 12, 12, 0.55), transparent 40%);
 }
 
 .contact__grid {

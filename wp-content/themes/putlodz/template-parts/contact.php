@@ -12,7 +12,16 @@ $services = putlodz_get_services();
 ?>
 <section id="kontakt" class="contact section">
 	<div class="contact__backdrop" aria-hidden="true">
-		<?php putlodz_image_placeholder('Subtelna grafika koła zębatego / industrialny wzór w tle sekcji kontakt', '16 / 9', 'media-placeholder--contact-bg'); ?>
+		<img
+			class="contact__backdrop-image"
+			src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/contact-gear-bg.jpg'); ?>"
+			alt=""
+			width="1280"
+			height="720"
+			loading="lazy"
+			decoding="async"
+		>
+		<span class="contact__backdrop-overlay"></span>
 	</div>
 	<div class="site-shell contact__grid">
 		<div class="contact__info">
