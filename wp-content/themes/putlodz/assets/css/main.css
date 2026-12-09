@@ -427,7 +427,7 @@ a:focus-visible {
 	color: #fff;
 	min-height: min(78vh, 44rem);
 	display: grid;
-	align-items: end;
+	align-items: center;
 }
 
 .hero__media {
@@ -446,7 +446,7 @@ a:focus-visible {
 }
 
 .hero__content {
-	padding: clamp(4rem, 10vw, 7rem) 0 clamp(3rem, 6vw, 4.5rem);
+	padding: clamp(2rem, 5vw, 3.5rem) 0;
 	max-width: 44rem;
 	animation: put-rise 700ms ease-out both;
 }
