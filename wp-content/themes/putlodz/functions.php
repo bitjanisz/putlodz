@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-define('PUTLODZ_THEME_VERSION', '0.3.4');
+define('PUTLODZ_THEME_VERSION', '0.3.5');
 
 /**
  * Theme supports and menus.
