@@ -434,6 +434,14 @@ a:focus-visible {
 	position: absolute;
 	inset: 0;
 	z-index: -2;
+	overflow: hidden;
+}
+
+.hero__image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center right;
 }
 
 .hero__overlay {
@@ -445,9 +453,16 @@ a:focus-visible {
 		linear-gradient(0deg, rgba(10, 10, 10, 0.55), transparent 45%);
 }
 
+.hero > .site-shell {
+	width: min(100% - 2 * var(--put-space), var(--put-shell));
+	margin-inline: auto;
+}
+
 .hero__content {
+	max-width: 40rem;
+	margin-inline: 0;
 	padding: clamp(2rem, 5vw, 3.5rem) 0;
-	max-width: 44rem;
+	text-align: left;
 	animation: put-rise 700ms ease-out both;
 }
 
