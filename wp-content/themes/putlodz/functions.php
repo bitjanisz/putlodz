@@ -162,7 +162,7 @@ function putlodz_handle_contact_form(): void
 		exit;
 	}
 
-	$to      = 'biuro@put.com.pl';
+	$to      = 'biuro@putbiuro.com.pl';
 	$subject = 'Zapytanie ze strony putlodz.pl — ' . $name;
 	$body    = "Imię i nazwisko: {$name}\n";
 	$body   .= "Firma: {$company}\n";
