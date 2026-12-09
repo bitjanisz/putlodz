@@ -930,6 +930,15 @@ a:focus-visible {
 }
 
 @media (max-width: 900px) {
+	.hero,
+	.media-placeholder--hero {
+		min-height: min(48vh, 26rem);
+	}
+
+	.hero__content {
+		padding: clamp(1.25rem, 4vw, 2rem) 0;
+	}
+
 	.about__grid,
 	.contact__grid {
 		grid-template-columns: 1fr;
@@ -995,6 +1004,11 @@ a:focus-visible {
 }
 
 @media (max-width: 720px) {
+	.hero,
+	.media-placeholder--hero {
+		min-height: min(42vh, 22rem);
+	}
+
 	.offer__grid,
 	.trust__stats,
 	.contact-form__grid {
