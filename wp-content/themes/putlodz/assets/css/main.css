@@ -291,13 +291,15 @@ a:focus-visible {
 	inset: 0;
 	z-index: -1;
 	pointer-events: none;
-	background: rgba(255, 255, 255, 0.62);
-	border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
-	-webkit-backdrop-filter: saturate(180%) blur(20px);
-	backdrop-filter: saturate(180%) blur(20px);
+	background: rgba(255, 255, 255, 0.48);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+	box-shadow:
+		0 1px 0 rgba(255, 255, 255, 0.4) inset,
+		0 10px 30px rgba(0, 0, 0, 0.08);
+	-webkit-backdrop-filter: saturate(190%) blur(22px);
+	backdrop-filter: saturate(190%) blur(22px);
 	opacity: 0;
-	transition: opacity 320ms ease;
+	transition: opacity 340ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .home .site-chrome .top-bar {
@@ -340,7 +342,7 @@ a:focus-visible {
 }
 
 .home .site-chrome.is-glass .top-bar {
-	color: var(--put-muted);
+	color: var(--put-ink);
 }
 
 .home .site-chrome.is-glass .top-bar__contacts a:hover,
