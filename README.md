@@ -59,6 +59,10 @@ Motyw jest montowany do kontenera na żywo — zapis pliku = odświeżenie w prz
 ./scripts/start-wordpress.sh
 ```
 
+## Wdrożenie na produkcję (CyberFolks)
+
+Instrukcja krok po kroku: **[DEPLOY.md](DEPLOY.md)** — wgranie motywu na WordPress na hostingu CyberFolks (panel WP, Menadżer plików albo FTP).
+
 ## Uwagi
 
 - Dane admina są **tylko lokalne** — nie używaj ich na produkcji.
