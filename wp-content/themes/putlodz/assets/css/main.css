@@ -951,7 +951,7 @@ a:focus-visible {
 	}
 
 	.hero__image {
-		filter: brightness(70%);
+		filter: brightness(55%);
 	}
 
 	.hero__overlay {
