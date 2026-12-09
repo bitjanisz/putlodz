@@ -932,7 +932,7 @@ a:focus-visible {
 @media (max-width: 900px) {
 	.hero,
 	.media-placeholder--hero {
-		min-height: min(48vh, 26rem);
+		min-height: min(53vh, 28.6rem);
 	}
 
 	.hero__content {
@@ -1006,7 +1006,7 @@ a:focus-visible {
 @media (max-width: 720px) {
 	.hero,
 	.media-placeholder--hero {
-		min-height: min(42vh, 22rem);
+		min-height: min(46vh, 24.2rem);
 	}
 
 	.offer__grid,
