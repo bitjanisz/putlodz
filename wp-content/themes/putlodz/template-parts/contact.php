@@ -98,10 +98,7 @@ $services = putlodz_get_services();
 					<span>Zapoznałem się z <a href="<?php echo esc_url(home_url('/polityka-prywatnosci/')); ?>">polityką prywatności</a>. *</span>
 				</label>
 
-				<button class="button button--primary button--wide" type="submit">
-					Wyślij zapytanie
-					<svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg>
-				</button>
+				<button class="button button--primary button--wide" type="submit">Wyślij zapytanie</button>
 			</form>
 		</div>
 	</div>

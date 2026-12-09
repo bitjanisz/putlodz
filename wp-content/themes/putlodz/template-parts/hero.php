@@ -34,10 +34,7 @@ $hero_image = get_template_directory_uri() . '/assets/images/hero-cnc.jpg';
 			</h1>
 			<p class="hero__lead">Kompleksowe usługi obróbki metali dla przemysłu i biznesu.</p>
 			<div class="hero__actions">
-				<a class="button button--primary" href="#oferta">
-					Poznaj ofertę
-					<svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg>
-				</a>
+				<a class="button button--primary" href="#oferta">Poznaj ofertę</a>
 				<a class="button button--ghost-light" href="#kontakt">Zapytaj o wycenę</a>
 			</div>
 		</div>

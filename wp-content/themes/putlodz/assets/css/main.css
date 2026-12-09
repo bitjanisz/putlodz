@@ -369,7 +369,7 @@ a:focus-visible {
 .site-nav__dropdown-trigger {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.25rem;
+	gap: 0.4rem;
 	padding: 0.35rem 0;
 	border: 0;
 	background: transparent;
@@ -378,6 +378,18 @@ a:focus-visible {
 	font-weight: 600;
 	text-decoration: none;
 	cursor: pointer;
+}
+
+.icon--chevron {
+	width: 1.15rem;
+	height: 1.15rem;
+	flex-shrink: 0;
+	transition: transform 180ms ease;
+}
+
+.site-nav__item--dropdown.is-open .icon--chevron,
+.site-nav__dropdown-trigger[aria-expanded="true"] .icon--chevron {
+	transform: rotate(180deg);
 }
 
 .site-nav__list > li > a:hover,
@@ -813,11 +825,6 @@ a:focus-visible {
 	transition: background-color 180ms ease, color 180ms ease;
 }
 
-.offer-card__cta-icon {
-	flex-shrink: 0;
-	transition: transform 180ms ease;
-}
-
 .offer-card__cta-short {
 	display: none;
 }
@@ -838,16 +845,10 @@ a:focus-visible {
 	color: var(--put-black);
 }
 
-.offer-card:hover .offer-card__cta-icon,
-.offer-card:focus-within .offer-card__cta-icon {
-	transform: translateX(3px);
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.offer-card,
 	.offer-card__image,
-	.offer-card__cta,
-	.offer-card__cta-icon {
+	.offer-card__cta {
 		transition: none;
 	}
 
@@ -857,9 +858,7 @@ a:focus-visible {
 	}
 
 	.offer-card:hover .offer-card__image,
-	.offer-card:focus-within .offer-card__image,
-	.offer-card:hover .offer-card__cta-icon,
-	.offer-card:focus-within .offer-card__cta-icon {
+	.offer-card:focus-within .offer-card__image {
 		transform: none;
 	}
 }
