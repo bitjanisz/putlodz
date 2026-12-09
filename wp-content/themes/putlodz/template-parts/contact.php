@@ -39,7 +39,11 @@ $services = putlodz_get_services();
 				</li>
 				<li>
 					<svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7v5l3 2"/></svg>
-					<span>Godziny pracy biura:<br>codziennie 8:00 – 16:00<br>soboty i niedziele nieczynne</span>
+					<span class="contact__hours">
+						<span class="contact__hours-label">Godziny pracy biura</span>
+						<span class="contact__hours-row"><span>Pon. – pt.</span><span>8:00 – 16:00</span></span>
+						<span class="contact__hours-row"><span>Sob. – nd.</span><span>nieczynne</span></span>
+					</span>
 				</li>
 			</ul>
 		</div>
