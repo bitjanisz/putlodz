@@ -69,7 +69,7 @@ $services = putlodz_get_services();
 						<?php endforeach; ?>
 					</ul>
 				</li>
-				<li><a href="#wspolpracujemy">Współpracujemy</a></li>
+				<li><a href="#wspolpracujemy">W liczbach</a></li>
 			</ul>
 			<a class="button button--primary site-nav__cta" href="#kontakt">
 				Kontakt

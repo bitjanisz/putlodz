@@ -487,9 +487,15 @@ a:focus-visible {
 	padding: 1.35rem 0;
 }
 
+.features .site-shell {
+	width: min(100% - 2 * clamp(2rem, 10vw, 8rem), var(--put-shell));
+}
+
 .features__grid {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
 	gap: 1rem 2rem;
 }
 
@@ -628,42 +634,56 @@ a:focus-visible {
 	text-decoration: none;
 }
 
-/* Partners */
-.partners {
+/* Trust / stats */
+.trust {
 	background: #fff;
-	padding-block: clamp(2.5rem, 5vw, 4rem);
+	padding-block: clamp(2.75rem, 6vw, 5rem);
+	border-top: 1px solid var(--put-border);
 }
 
-.partners__row {
-	display: grid;
-	grid-template-columns: minmax(14rem, 0.9fr) minmax(0, 1.4fr);
-	gap: 1.5rem 2.5rem;
-	align-items: center;
+.trust__intro {
+	max-width: 40rem;
+	margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
 }
 
-.partners__logos {
+.trust__lead {
+	margin-top: 0.75rem;
+}
+
+.trust__stats {
 	display: grid;
-	grid-template-columns: repeat(5, minmax(0, 1fr));
-	gap: 0.75rem;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1.25rem 1.5rem;
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.partners__logo {
-	position: relative;
+.trust__stat {
+	padding: 1.15rem 1rem 1.25rem;
+	border-top: 3px solid var(--put-lime);
+	background: var(--put-surface-soft);
 }
 
-.partners__logo-name {
-	position: absolute;
-	inset: 0;
-	display: grid;
-	place-items: center;
+.trust__value {
+	margin: 0 0 0.35rem;
+	font-size: clamp(1.85rem, 4vw, 2.6rem);
 	font-weight: 800;
-	letter-spacing: 0.04em;
-	color: #555;
-	pointer-events: none;
-	font-size: 0.85rem;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+	color: var(--put-ink);
+}
+
+.trust__number {
+	color: var(--put-lime-dark);
+}
+
+.trust__label {
+	margin: 0;
+	color: var(--put-muted);
+	font-weight: 600;
+	font-size: 0.95rem;
+	line-height: 1.35;
 }
 
 /* Contact */
@@ -904,20 +924,21 @@ a:focus-visible {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 
-	.partners__logos {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+	.trust__stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
 @media (max-width: 900px) {
 	.about__grid,
-	.contact__grid,
-	.partners__row {
+	.contact__grid {
 		grid-template-columns: 1fr;
 	}
 
 	.features__grid {
-		grid-template-columns: 1fr;
+		justify-content: flex-start;
+		flex-direction: column;
+		align-items: flex-start;
 	}
 
 	.nav-toggle {
@@ -975,7 +996,7 @@ a:focus-visible {
 
 @media (max-width: 720px) {
 	.offer__grid,
-	.partners__logos,
+	.trust__stats,
 	.contact-form__grid {
 		grid-template-columns: 1fr;
 	}

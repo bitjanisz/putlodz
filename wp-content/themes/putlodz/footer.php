@@ -19,7 +19,7 @@ declare(strict_types=1);
 		<nav class="site-subfooter__nav" aria-label="<?php esc_attr_e('Stopka', 'putlodz'); ?>">
 			<a href="#o-nas">O nas</a>
 			<a href="#oferta">Oferta</a>
-			<a href="#wspolpracujemy">Współpracujemy</a>
+			<a href="#wspolpracujemy">W liczbach</a>
 			<a href="<?php echo esc_url(home_url('/polityka-prywatnosci/')); ?>">Polityka prywatności</a>
 		</nav>
 	</div>
