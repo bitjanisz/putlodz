@@ -619,16 +619,35 @@ a:focus-visible {
 .offer-card {
 	background: #fff;
 	border: 1px solid var(--put-border);
-	display: flex;
-	flex-direction: column;
 	min-width: 0;
-	transition: transform 160ms ease, box-shadow 160ms ease;
+	overflow: hidden;
+	transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
 }
 
 .offer-card:hover,
 .offer-card:focus-within {
-	transform: translateY(-2px);
-	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+	transform: translateY(-3px);
+	border-color: rgba(180, 209, 46, 0.55);
+	box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+}
+
+.offer-card__link {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	color: inherit;
+	text-decoration: none;
+}
+
+.offer-card__link:hover,
+.offer-card__link:focus-visible {
+	text-decoration: none;
+	color: inherit;
+}
+
+.offer-card__link:focus-visible {
+	outline: 2px solid var(--put-lime);
+	outline-offset: 2px;
 }
 
 .offer-card__media {
@@ -643,11 +662,23 @@ a:focus-visible {
 	height: 100%;
 	object-fit: cover;
 	object-position: center;
+	transition: transform 420ms ease;
+}
+
+.offer-card:hover .offer-card__image,
+.offer-card:focus-within .offer-card__image {
+	transform: scale(1.045);
 }
 
 .offer-card__body {
-	position: relative;
-	padding: 1rem 1rem 1.15rem;
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-height: 0;
+}
+
+.offer-card__meta {
+	padding: 1rem 1rem 0.85rem;
 	flex: 1;
 }
 
@@ -663,15 +694,74 @@ a:focus-visible {
 	font-size: 1.05rem;
 	font-weight: 800;
 	letter-spacing: -0.02em;
-	padding-right: 1.75rem;
 }
 
-.offer-card__arrow {
-	position: absolute;
-	right: 0.85rem;
-	bottom: 0.95rem;
-	color: var(--put-lime-dark);
-	text-decoration: none;
+.offer-card__cta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	min-height: 2.85rem;
+	margin-top: auto;
+	padding: 0.85rem 1rem;
+	background: var(--put-ink);
+	color: #fff;
+	font-size: 0.8125rem;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	line-height: 1.2;
+	transition: background-color 180ms ease, color 180ms ease;
+}
+
+.offer-card__cta-icon {
+	flex-shrink: 0;
+	transition: transform 180ms ease;
+}
+
+.offer-card__cta-short {
+	display: none;
+}
+
+@media (min-width: 1101px) {
+	.offer-card__cta-full {
+		display: none;
+	}
+
+	.offer-card__cta-short {
+		display: inline;
+	}
+}
+
+.offer-card:hover .offer-card__cta,
+.offer-card:focus-within .offer-card__cta {
+	background: var(--put-lime);
+	color: var(--put-black);
+}
+
+.offer-card:hover .offer-card__cta-icon,
+.offer-card:focus-within .offer-card__cta-icon {
+	transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.offer-card,
+	.offer-card__image,
+	.offer-card__cta,
+	.offer-card__cta-icon {
+		transition: none;
+	}
+
+	.offer-card:hover,
+	.offer-card:focus-within {
+		transform: none;
+	}
+
+	.offer-card:hover .offer-card__image,
+	.offer-card:focus-within .offer-card__image,
+	.offer-card:hover .offer-card__cta-icon,
+	.offer-card:focus-within .offer-card__cta-icon {
+		transform: none;
+	}
 }
 
 /* Trust / stats */

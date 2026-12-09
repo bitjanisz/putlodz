@@ -20,8 +20,8 @@ $services = putlodz_get_services();
 				<h2 class="section-title">Kompleksowa obróbka metali.</h2>
 				<p class="section-lead">Pięć obszarów usług. Jeden partner do współpracy.</p>
 			</div>
-			<a class="offer__all-link" href="#oferta">
-				Zobacz pełną ofertę
+			<a class="offer__all-link" href="#kontakt">
+				Zapytaj o wycenę
 				<svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg>
 			</a>
 		</div>
@@ -32,30 +32,39 @@ $services = putlodz_get_services();
 				$image_file = $service['image'];
 				$image_path = get_template_directory() . '/assets/images/' . $image_file;
 				$has_image  = is_file($image_path);
+				$cta_label  = sprintf('Zapytaj o wycenę: %s', $service['title']);
 				?>
 				<article id="oferta-<?php echo esc_attr($service['slug']); ?>" class="offer-card">
-					<div class="offer-card__media">
-						<?php if ($has_image) : ?>
-							<img
-								class="offer-card__image"
-								src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $image_file); ?>"
-								alt="<?php echo esc_attr($service['title']); ?>"
-								width="1280"
-								height="720"
-								loading="lazy"
-								decoding="async"
-							>
-						<?php else : ?>
-							<?php putlodz_image_placeholder($image_file, '4 / 3', 'media-placeholder--offer'); ?>
-						<?php endif; ?>
-					</div>
-					<div class="offer-card__body">
-						<p class="offer-card__index"><?php echo esc_html(str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT)); ?> /</p>
-						<h3 class="offer-card__title"><?php echo esc_html($service['title']); ?></h3>
-						<a class="offer-card__arrow" href="#kontakt" aria-label="<?php echo esc_attr(sprintf('Zapytaj o usługę: %s', $service['title'])); ?>">
-							<svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg>
-						</a>
-					</div>
+					<a class="offer-card__link" href="#kontakt" aria-label="<?php echo esc_attr($cta_label); ?>">
+						<div class="offer-card__media">
+							<?php if ($has_image) : ?>
+								<img
+									class="offer-card__image"
+									src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $image_file); ?>"
+									alt=""
+									width="1280"
+									height="720"
+									loading="lazy"
+									decoding="async"
+								>
+							<?php else : ?>
+								<?php putlodz_image_placeholder($image_file, '4 / 3', 'media-placeholder--offer'); ?>
+							<?php endif; ?>
+						</div>
+						<div class="offer-card__body">
+							<div class="offer-card__meta">
+								<p class="offer-card__index"><?php echo esc_html(str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT)); ?> /</p>
+								<h3 class="offer-card__title"><?php echo esc_html($service['title']); ?></h3>
+							</div>
+							<span class="offer-card__cta" aria-hidden="true">
+								<span class="offer-card__cta-text">
+									<span class="offer-card__cta-full">Zapytaj o wycenę</span>
+									<span class="offer-card__cta-short">Zapytaj</span>
+								</span>
+								<svg class="icon offer-card__cta-icon" width="16" height="16" viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+							</span>
+						</div>
+					</a>
 				</article>
 			<?php endforeach; ?>
 		</div>
