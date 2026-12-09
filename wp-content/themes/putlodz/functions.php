@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-define('PUTLODZ_THEME_VERSION', '0.3.0');
+define('PUTLODZ_THEME_VERSION', '0.3.1');
 
 /**
  * Theme supports and menus.
@@ -117,7 +117,7 @@ function putlodz_get_services(): array
 		[
 			'slug'  => 'szlifowanie',
 			'title' => 'Szlifowanie',
-			'image' => 'Szlifowanie precyzyjne powierzchni metalu',
+			'image' => 'offer-szlifowanie.jpg',
 		],
 	];
 }
