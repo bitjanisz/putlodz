@@ -12,7 +12,15 @@ declare(strict_types=1);
 	<div class="site-shell about__grid">
 		<div class="about__media">
 			<span class="about__accent" aria-hidden="true"></span>
-			<?php putlodz_image_placeholder('Kołnierze / precyzyjne detale metalowe na stole warsztatowym', '4 / 3', 'media-placeholder--about'); ?>
+			<img
+				class="about__image"
+				src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/about-detale.jpg'); ?>"
+				alt="Precyzyjne detale metalowe na stole warsztatowym"
+				width="1280"
+				height="720"
+				loading="lazy"
+				decoding="async"
+			>
 		</div>
 		<div class="about__content">
 			<p class="section-tag">
