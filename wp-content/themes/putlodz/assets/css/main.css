@@ -14,7 +14,7 @@
 	--put-shell: 72rem;
 	--put-space: clamp(1rem, 2.5vw, 1.75rem);
 	--put-radius: 0.25rem;
-	--put-chrome-height: 6.75rem;
+	--put-chrome-height: 4.25rem;
 }
 
 *,
@@ -189,53 +189,11 @@ a:focus-visible {
 	border: 0;
 }
 
-/* Top bar + header */
+/* Header */
 .site-chrome {
 	position: sticky;
 	top: 0;
 	z-index: 50;
-}
-
-.top-bar {
-	background: var(--put-black);
-	color: #fff;
-	font-size: 0.8125rem;
-}
-
-.top-bar__inner {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.5rem 1.5rem;
-	padding: 0.55rem 0;
-}
-
-.top-bar__company {
-	margin: 0;
-	font-weight: 500;
-}
-
-.top-bar__contacts {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.75rem 1.25rem;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.top-bar__contacts a {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.4rem;
-	color: #fff;
-	text-decoration: none;
-}
-
-.top-bar__contacts a:hover,
-.top-bar__contacts a:focus-visible {
-	color: var(--put-lime);
 }
 
 .site-header {
@@ -302,15 +260,6 @@ a:focus-visible {
 	transition: opacity 340ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.home .site-chrome .top-bar {
-	background: transparent;
-	color: #fff;
-}
-
-.home .site-chrome .top-bar__contacts a {
-	color: inherit;
-}
-
 .home .site-chrome .site-header {
 	background: transparent;
 	border-bottom-color: transparent;
@@ -335,11 +284,6 @@ a:focus-visible {
 
 .home .site-chrome.is-glass::before {
 	opacity: 1;
-}
-
-.home .site-chrome.is-glass .top-bar__contacts a:hover,
-.home .site-chrome.is-glass .top-bar__contacts a:focus-visible {
-	color: var(--put-logo);
 }
 
 .home .site-chrome.is-glass .nav-toggle {
@@ -1255,8 +1199,4 @@ a:focus-visible {
 		min-height: 22rem;
 	}
 
-	.top-bar__inner {
-		flex-direction: column;
-		align-items: flex-start;
-	}
 }
