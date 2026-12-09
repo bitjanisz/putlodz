@@ -28,9 +28,26 @@ $services = putlodz_get_services();
 
 		<div class="offer__grid">
 			<?php foreach ($services as $index => $service) : ?>
+				<?php
+				$image_file = $service['image'];
+				$image_path = get_template_directory() . '/assets/images/' . $image_file;
+				$has_image  = is_file($image_path);
+				?>
 				<article id="oferta-<?php echo esc_attr($service['slug']); ?>" class="offer-card">
 					<div class="offer-card__media">
-						<?php putlodz_image_placeholder($service['image'], '4 / 3', 'media-placeholder--offer'); ?>
+						<?php if ($has_image) : ?>
+							<img
+								class="offer-card__image"
+								src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $image_file); ?>"
+								alt="<?php echo esc_attr($service['title']); ?>"
+								width="1280"
+								height="720"
+								loading="lazy"
+								decoding="async"
+							>
+						<?php else : ?>
+							<?php putlodz_image_placeholder($image_file, '4 / 3', 'media-placeholder--offer'); ?>
+						<?php endif; ?>
 					</div>
 					<div class="offer-card__body">
 						<p class="offer-card__index"><?php echo esc_html(str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT)); ?> /</p>

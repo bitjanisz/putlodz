@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-define('PUTLODZ_THEME_VERSION', '0.2.9');
+define('PUTLODZ_THEME_VERSION', '0.3.0');
 
 /**
  * Theme supports and menus.
@@ -89,7 +89,7 @@ function putlodz_image_placeholder(string $label, string $ratio = '16 / 9', stri
 /**
  * Offer services used in nav dropdown and offer section.
  *
- * @return array<int, array{slug:string,title:string,image:string}>
+ * @return array<int, array{slug:string,title:string,image:string}> Filename under assets/images/, or placeholder label when no file yet.
  */
 function putlodz_get_services(): array
 {
@@ -97,22 +97,22 @@ function putlodz_get_services(): array
 		[
 			'slug'  => 'frezowanie',
 			'title' => 'Frezowanie',
-			'image' => 'Frezowanie CNC — detale stalowe, zbliżenie obróbki',
+			'image' => 'offer-frezowanie.jpg',
 		],
 		[
 			'slug'  => 'toczenie',
 			'title' => 'Toczenie',
-			'image' => 'Toczenie — wałek / tuleja w uchwycie tokarskim',
+			'image' => 'offer-toczenie.jpg',
 		],
 		[
 			'slug'  => 'plazma-laser',
 			'title' => 'Plazma / laser',
-			'image' => 'Cięcie plazmą lub laserem blachy stalowej',
+			'image' => 'offer-plazma-laser.jpg',
 		],
 		[
 			'slug'  => 'spawanie',
 			'title' => 'Spawanie',
-			'image' => 'Spawanie konstrukcji stalowej, łuk / iskrami',
+			'image' => 'offer-spawanie.jpg',
 		],
 		[
 			'slug'  => 'szlifowanie',
