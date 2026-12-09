@@ -20,10 +20,7 @@ $services = putlodz_get_services();
 				<h2 class="section-title">Kompleksowa obróbka metali.</h2>
 				<p class="section-lead">Pięć obszarów usług. Jeden partner do współpracy.</p>
 			</div>
-			<a class="offer__all-link" href="#kontakt">
-				Zapytaj o wycenę
-				<svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg>
-			</a>
+			<a class="offer__all-link" href="#kontakt">Zapytaj o wycenę</a>
 		</div>
 
 		<div class="offer__grid">
@@ -61,7 +58,6 @@ $services = putlodz_get_services();
 									<span class="offer-card__cta-full">Zapytaj o wycenę</span>
 									<span class="offer-card__cta-short">Zapytaj</span>
 								</span>
-								<svg class="icon offer-card__cta-icon" width="16" height="16" viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
 							</span>
 						</div>
 					</a>

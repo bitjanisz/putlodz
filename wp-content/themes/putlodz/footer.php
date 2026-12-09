@@ -13,7 +13,14 @@ declare(strict_types=1);
 <footer class="site-subfooter">
 	<div class="site-shell site-subfooter__inner">
 		<div class="site-subfooter__brand">
-			<span class="site-brand__mark site-brand__mark--sm">PUT</span>
+			<img
+				class="site-brand__logo site-brand__logo--sm"
+				src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/put-logo.png'); ?>"
+				alt="PUT"
+				width="96"
+				height="34"
+				decoding="async"
+			>
 			<span class="site-subfooter__name">PUT Produkcja – Usługi – Technologia Sp. z o.o.</span>
 		</div>
 		<nav class="site-subfooter__nav" aria-label="<?php esc_attr_e('Stopka', 'putlodz'); ?>">

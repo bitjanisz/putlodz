@@ -3,6 +3,23 @@
   const toggle = document.querySelector("[data-nav-toggle]");
   const dropdown = document.querySelector("[data-dropdown]");
   const dropdownTrigger = document.querySelector("[data-dropdown-trigger]");
+  const chrome = document.querySelector("[data-site-chrome]");
+  const isHome = document.body.classList.contains("home");
+
+  const setChromeGlass = (glass) => {
+    if (!chrome) {
+      return;
+    }
+    chrome.classList.toggle("is-glass", glass);
+  };
+
+  if (chrome && isHome) {
+    const syncChromeGlass = () => {
+      setChromeGlass(window.scrollY > 0);
+    };
+    syncChromeGlass();
+    window.addEventListener("scroll", syncChromeGlass, { passive: true });
+  }
 
   if (toggle && nav) {
     toggle.addEventListener("click", () => {

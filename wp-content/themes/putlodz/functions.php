@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-define('PUTLODZ_THEME_VERSION', '0.3.3');
+define('PUTLODZ_THEME_VERSION', '0.3.9');
 
 /**
  * Theme supports and menus.
@@ -66,6 +66,20 @@ function putlodz_enqueue_assets(): void
 	);
 }
 add_action('wp_enqueue_scripts', 'putlodz_enqueue_assets');
+
+/**
+ * Theme favicon from PUT logo.
+ */
+function putlodz_favicon(): void
+{
+	$icon = get_template_directory_uri() . '/assets/images/put-logo.png';
+	printf(
+		'<link rel="icon" href="%1$s" type="image/png">%2$s<link rel="apple-touch-icon" href="%1$s">%2$s',
+		esc_url($icon),
+		"\n"
+	);
+}
+add_action('wp_head', 'putlodz_favicon', 1);
 
 /**
  * Image placeholder box used until real assets are provided.
@@ -148,7 +162,7 @@ function putlodz_handle_contact_form(): void
 		exit;
 	}
 
-	$to      = 'biuro@put.com.pl';
+	$to      = 'biuro@putbiuro.com.pl';
 	$subject = 'Zapytanie ze strony putlodz.pl — ' . $name;
 	$body    = "Imię i nazwisko: {$name}\n";
 	$body   .= "Firma: {$company}\n";
