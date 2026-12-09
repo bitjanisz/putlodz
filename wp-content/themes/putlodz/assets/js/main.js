@@ -3,6 +3,43 @@
   const toggle = document.querySelector("[data-nav-toggle]");
   const dropdown = document.querySelector("[data-dropdown]");
   const dropdownTrigger = document.querySelector("[data-dropdown-trigger]");
+  const chrome = document.querySelector("[data-site-chrome]");
+  const hero = document.querySelector(".hero");
+
+  const setChromeSolid = (solid) => {
+    if (!chrome) {
+      return;
+    }
+    chrome.classList.toggle("is-solid", solid);
+  };
+
+  if (chrome) {
+    if (!hero) {
+      setChromeSolid(true);
+    } else if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            setChromeSolid(!entry.isIntersecting);
+          });
+        },
+        {
+          root: null,
+          threshold: 0,
+          rootMargin: "-1px 0px 0px 0px",
+        }
+      );
+      observer.observe(hero);
+    } else {
+      const syncChrome = () => {
+        const heroBottom = hero.getBoundingClientRect().bottom;
+        setChromeSolid(heroBottom <= 0);
+      };
+      syncChrome();
+      window.addEventListener("scroll", syncChrome, { passive: true });
+      window.addEventListener("resize", syncChrome);
+    }
+  }
 
   if (toggle && nav) {
     toggle.addEventListener("click", () => {

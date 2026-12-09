@@ -1,6 +1,7 @@
 :root {
 	--put-lime: #b4d12e;
 	--put-lime-dark: #9ab820;
+	--put-logo: #a4de02;
 	--put-black: #111111;
 	--put-ink: #1a1a1a;
 	--put-muted: #5c5c5c;
@@ -13,6 +14,7 @@
 	--put-shell: 72rem;
 	--put-space: clamp(1rem, 2.5vw, 1.75rem);
 	--put-radius: 0.25rem;
+	--put-chrome-height: 6.75rem;
 }
 
 *,
@@ -188,6 +190,12 @@ a:focus-visible {
 }
 
 /* Top bar + header */
+.site-chrome {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+}
+
 .top-bar {
 	background: var(--put-black);
 	color: #fff;
@@ -231,11 +239,9 @@ a:focus-visible {
 }
 
 .site-header {
-	position: sticky;
-	top: 0;
-	z-index: 50;
 	background: #fff;
 	border-bottom: 1px solid var(--put-border);
+	transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .site-header__inner {
@@ -247,25 +253,100 @@ a:focus-visible {
 }
 
 .site-brand {
+	display: inline-flex;
+	align-items: center;
 	text-decoration: none;
+	line-height: 0;
 }
 
-.site-brand__mark {
-	font-weight: 800;
-	font-size: 1.75rem;
-	letter-spacing: -0.04em;
-	color: var(--put-lime);
-	line-height: 1;
+.site-brand__logo {
+	width: auto;
+	height: 2.75rem;
+	object-fit: contain;
 }
 
-.site-brand__mark--sm {
-	font-size: 1.15rem;
+.site-brand__logo--sm {
+	height: 1.85rem;
 }
 
 .site-nav {
 	display: flex;
 	align-items: center;
 	gap: 1.5rem;
+}
+
+/* Front page: chrome overlays hero until scrolled past it */
+.home .site-chrome {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	background: transparent;
+}
+
+.home .site-chrome .top-bar {
+	background: transparent;
+}
+
+.home .site-chrome .site-header {
+	background: transparent;
+	border-bottom-color: transparent;
+}
+
+.home .site-chrome .site-nav__list > li > a,
+.home .site-chrome .site-nav__dropdown-trigger {
+	color: #fff;
+}
+
+.home .site-chrome .site-nav__list > li > a:hover,
+.home .site-chrome .site-nav__list > li > a:focus-visible,
+.home .site-chrome .site-nav__dropdown-trigger:hover,
+.home .site-chrome .site-nav__dropdown-trigger:focus-visible {
+	color: var(--put-logo);
+}
+
+.home .site-chrome .nav-toggle {
+	border-color: rgba(164, 222, 2, 0.45);
+	background: transparent;
+}
+
+.home .site-chrome.is-solid {
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.home .site-chrome.is-solid .top-bar {
+	background: var(--put-black);
+}
+
+.home .site-chrome.is-solid .site-header {
+	background: #fff;
+	border-bottom-color: var(--put-border);
+}
+
+.home .site-chrome.is-solid .site-nav__list > li > a,
+.home .site-chrome.is-solid .site-nav__dropdown-trigger {
+	color: var(--put-ink);
+}
+
+.home .site-chrome.is-solid .site-nav__list > li > a:hover,
+.home .site-chrome.is-solid .site-nav__list > li > a:focus-visible,
+.home .site-chrome.is-solid .site-nav__dropdown-trigger:hover,
+.home .site-chrome.is-solid .site-nav__dropdown-trigger:focus-visible {
+	color: var(--put-lime-dark);
+}
+
+.home .site-chrome.is-solid .nav-toggle {
+	border-color: rgba(164, 222, 2, 0.55);
+	background: #fff;
+}
+
+.home .hero {
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+
+.home .hero__content {
+	padding-top: calc(var(--put-chrome-height) + clamp(1.25rem, 3vw, 2rem));
 }
 
 .site-nav__list {
@@ -350,9 +431,9 @@ a:focus-visible {
 	display: none;
 	width: 2.5rem;
 	height: 2.5rem;
-	border: 1px solid var(--put-border);
+	border: 1px solid rgba(164, 222, 2, 0.55);
 	border-radius: var(--put-radius);
-	background: #fff;
+	background: transparent;
 	cursor: pointer;
 }
 
@@ -363,7 +444,7 @@ a:focus-visible {
 	width: 1.1rem;
 	height: 2px;
 	margin: 0 auto;
-	background: var(--put-ink);
+	background: var(--put-logo);
 	content: "";
 }
 
@@ -373,6 +454,18 @@ a:focus-visible {
 
 .nav-toggle__bars::after {
 	transform: translateY(3px);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars {
+	background: transparent;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars::before {
+	transform: translateY(0) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars::after {
+	transform: translateY(-2px) rotate(-45deg);
 }
 
 /* Sections shared */
@@ -1119,6 +1212,16 @@ a:focus-visible {
 		align-items: stretch;
 	}
 
+	.site-nav__list > li > a,
+	.site-nav__dropdown-trigger {
+		color: var(--put-ink);
+	}
+
+	.home .site-chrome .site-nav__list > li > a,
+	.home .site-chrome .site-nav__dropdown-trigger {
+		color: var(--put-ink);
+	}
+
 	.site-nav__dropdown {
 		position: static;
 		opacity: 1;
@@ -1134,12 +1237,12 @@ a:focus-visible {
 		display: block;
 	}
 
-	.site-header {
+	.site-header__inner {
 		position: relative;
 	}
 
-	.site-header__inner {
-		position: relative;
+	.home .site-chrome {
+		position: fixed;
 	}
 }
 
